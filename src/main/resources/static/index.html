@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Rendszer - Kezelőpanel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .container-main {
+            max-width: 1200px;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .header h1 {
+            color: #667eea;
+            font-weight: 700;
+            margin: 0;
+        }
+        .section-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .section-title {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+        .form-section h5 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .btn-primary, .btn-success, .btn-info {
+            border-radius: 6px;
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .btn-primary:hover {
+            background-color: #5568d3;
+            border-color: #5568d3;
+        }
+        .table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        .alert-custom {
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        .alert-success-custom {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .alert-danger-custom {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .badge-status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .input-group-text {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-delete {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container container-main">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏨 Hotel Rendszer - Kezelőpanel</h1>
+            <p class="text-muted mt-2">Szobák, vendégek és foglalások kezelése</p>
+        </div>
+
+        <!-- Alert zóna -->
+        <div id="alertContainer"></div>
+
+        <!-- SZOBÁK SZEKCIÓ -->
+        <div class="section-card">
+            <h3 class="section-title">🚪 Szobák Kezelése</h3>
+            
+            <div class="form-section">
+                <h5>Új szoba hozzáadása</h5>
+                <div class="row g-2">
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" id="szobaszam" placeholder="Szobaszám (pl. 101)">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" id="tippus" placeholder="Típus (pl. egyagyas)">
+                    </div>
+                    <div class="col-md-1">
+                        <input type="number" class="form-control" id="kapacitas" placeholder="Kapacitás">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control" id="ar" placeholder="Ár (Ft/éj)">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="leiras" placeholder="Leírás">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100" onclick="addSzoba()">+ Új szoba</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h6 class="mb-3">Szobák listája:</h6>
+                <div id="szobaContainer">
+                    <p class="text-muted">Betöltés...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VENDÉGEK SZEKCIÓ -->
+        <div class="section-card">
+            <h3 class="section-title">👥 Vendégek Kezelése</h3>
+            
+            <div class="form-section">
+                <h5>Új vendég hozzáadása</h5>
+                <div class="row g-2">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="vendegNev" placeholder="Név">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="email" class="form-control" id="vendegEmail" placeholder="E-mail">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="tel" class="form-control" id="vendegTelefon" placeholder="Telefon">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="vendegCim" placeholder="Cím">
+                    </div>
+                    <div class="col-md-1">
+                        <button class="btn btn-primary w-100" onclick="addVendeg()">+ Új</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h6 class="mb-3">Vendégek listája:</h6>
+                <div id="vendegContainer">
+                    <p class="text-muted">Betöltés...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOGLALÁSOK SZEKCIÓ -->
+        <div class="section-card">
+            <h3 class="section-title">📅 Foglalások Kezelése</h3>
+            
+            <div class="form-section">
+                <h5>Új foglalás hozzáadása</h5>
+                <div class="row g-2">
+                    <div class="col-md-2">
+                        <select class="form-control" id="fogSzoba">
+                            <option value="">-- Szoba választ --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" id="fogVendeg">
+                            <option value="">-- Vendég választ --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" id="fogBejelentkezesideje">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" id="fogKijelentkezesideje">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control" id="fogOsszesen" placeholder="Összesen (Ft)">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100" onclick="addFoglolas()">+ Új foglalás</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h6 class="mb-3">Foglalások listája:</h6>
+                <div id="fogolasContainer">
+                    <p class="text-muted">Betöltés...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = '/api';
+
+        // Alert megjelenítés
+        function showAlert(message, type = 'success') {
+            const alertId = Date.now();
+            const alertHTML = `
+                <div class="alert alert-${type}-custom alert-custom alert-dismissible fade show" role="alert" id="alert-${alertId}">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            document.getElementById('alertContainer').innerHTML += alertHTML;
+            
+            setTimeout(() => {
+                const alert = document.getElementById(`alert-${alertId}`);
+                if (alert) alert.remove();
+            }, 4000);
+        }
+
+        // SZOBÁK
+        function loadSzobak() {
+            fetch(`${API_BASE}/szoba`)
+                .then(r => r.json())
+                .then(szobak => {
+                    let html = '<table class="table table-hover"><thead><tr><th>ID</th><th>Szobaszám</th><th>Típus</th><th>Kapacitás</th><th>Ár</th><th>Leírás</th></tr></thead><tbody>';
+                    if (szobak.length === 0) {
+                        html = '<p class="text-muted">Még nincsenek szobák.</p>';
+                    } else {
+                        szobak.forEach(s => {
+                            html += `<tr><td>${s.id}</td><td>${s.szobaszam}</td><td>${s.tippus}</td><td>${s.kapacitas}</td><td>${s.ar} Ft</td><td>${s.leiras || '-'}</td></tr>`;
+                        });
+                        html += '</tbody></table>';
+                    }
+                    document.getElementById('szobaContainer').innerHTML = html;
+                    loadSzobaSelect();
+                });
+        }
+
+        function addSzoba() {
+            const szobaszam = document.getElementById('szobaszam').value;
+            const tippus = document.getElementById('tippus').value;
+            const kapacitas = document.getElementById('kapacitas').value;
+            const ar = document.getElementById('ar').value;
+            const leiras = document.getElementById('leiras').value;
+
+            if (!szobaszam || !tippus || !kapacitas || !ar) {
+                showAlert('Kérlek tölts ki minden mezőt!', 'danger');
+                return;
+            }
+
+            fetch(`${API_BASE}/szoba`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ szobaszam, tippus, kapacitas: parseInt(kapacitas), ar: parseFloat(ar), leiras })
+            })
+            .then(r => {
+                if (r.ok) {
+                    showAlert('✅ Szoba sikeresen hozzáadva!', 'success');
+                    document.getElementById('szobaszam').value = '';
+                    document.getElementById('tippus').value = '';
+                    document.getElementById('kapacitas').value = '';
+                    document.getElementById('ar').value = '';
+                    document.getElementById('leiras').value = '';
+                    loadSzobak();
+                } else {
+                    showAlert('❌ Hiba a szoba hozzáadásakor!', 'danger');
+                }
+            });
+        }
+
+        function loadSzobaSelect() {
+            fetch(`${API_BASE}/szoba`)
+                .then(r => r.json())
+                .then(szobak => {
+                    let html = '<option value="">-- Szoba választ --</option>';
+                    szobak.forEach(s => {
+                        html += `<option value="${s.id}">${s.szobaszam} (${s.tippus})</option>`;
+                    });
+                    document.getElementById('fogSzoba').innerHTML = html;
+                });
+        }
+
+        // VENDÉGEK
+        function loadVendegek() {
+            fetch(`${API_BASE}/vendeg`)
+                .then(r => r.json())
+                .then(vendeglista => {
+                    let html = '<table class="table table-hover"><thead><tr><th>ID</th><th>Név</th><th>E-mail</th><th>Telefon</th><th>Cím</th></tr></thead><tbody>';
+                    if (vendeglista.length === 0) {
+                        html = '<p class="text-muted">Még nincsenek vendégek.</p>';
+                    } else {
+                        vendeglista.forEach(v => {
+                            html += `<tr><td>${v.id}</td><td>${v.nev}</td><td>${v.email}</td><td>${v.telefon}</td><td>${v.cim}</td></tr>`;
+                        });
+                        html += '</tbody></table>';
+                    }
+                    document.getElementById('vendegContainer').innerHTML = html;
+                    loadVendegSelect();
+                });
+        }
+
+        function addVendeg() {
+            const nev = document.getElementById('vendegNev').value;
+            const email = document.getElementById('vendegEmail').value;
+            const telefon = document.getElementById('vendegTelefon').value;
+            const cim = document.getElementById('vendegCim').value;
+
+            if (!nev || !email || !telefon || !cim) {
+                showAlert('Kérlek tölts ki minden mezőt!', 'danger');
+                return;
+            }
+
+            fetch(`${API_BASE}/vendeg`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nev, email, telefon, cim })
+            })
+            .then(r => {
+                if (r.ok) {
+                    showAlert('✅ Vendég sikeresen hozzáadva!', 'success');
+                    document.getElementById('vendegNev').value = '';
+                    document.getElementById('vendegEmail').value = '';
+                    document.getElementById('vendegTelefon').value = '';
+                    document.getElementById('vendegCim').value = '';
+                    loadVendegek();
+                } else {
+                    showAlert('❌ Hiba a vendég hozzáadásakor!', 'danger');
+                }
+            });
+        }
+
+        function loadVendegSelect() {
+            fetch(`${API_BASE}/vendeg`)
+                .then(r => r.json())
+                .then(vendeglista => {
+                    let html = '<option value="">-- Vendég választ --</option>';
+                    vendeglista.forEach(v => {
+                        html += `<option value="${v.id}">${v.nev} (${v.email})</option>`;
+                    });
+                    document.getElementById('fogVendeg').innerHTML = html;
+                });
+        }
+
+        // FOGLALÁSOK
+        function loadFoglalasok() {
+            fetch(`${API_BASE}/foglolas`)
+                .then(r => r.json())
+                .then(foglalasok => {
+                    let html = '<table class="table table-hover"><thead><tr><th>ID</th><th>Szoba</th><th>Vendég</th><th>Bejelentkezés</th><th>Kijelentkezés</th><th>Státusz</th><th>Összesen</th></tr></thead><tbody>';
+                    if (foglalasok.length === 0) {
+                        html = '<p class="text-muted">Még nincsenek foglalások.</p>';
+                    } else {
+                        foglalasok.forEach(f => {
+                            html += `<tr>
+                                <td>${f.id}</td>
+                                <td>${f.szoba?.szobaszam || '-'}</td>
+                                <td>${f.vendeg?.nev || '-'}</td>
+                                <td>${f.bejelentkezesideje}</td>
+                                <td>${f.kijelentkezesideje}</td>
+                                <td><span class="badge bg-info">${f.statusz}</span></td>
+                                <td>${f.osszesen} Ft</td>
+                            </tr>`;
+                        });
+                        html += '</tbody></table>';
+                    }
+                    document.getElementById('fogolasContainer').innerHTML = html;
+                });
+        }
+
+        function addFoglolas() {
+            const szoba_id = document.getElementById('fogSzoba').value;
+            const vendeg_id = document.getElementById('fogVendeg').value;
+            const bejelentkezesideje = document.getElementById('fogBejelentkezesideje').value;
+            const kijelentkezesideje = document.getElementById('fogKijelentkezesideje').value;
+            const osszesen = document.getElementById('fogOsszesen').value;
+
+            if (!szoba_id || !vendeg_id || !bejelentkezesideje || !kijelentkezesideje || !osszesen) {
+                showAlert('Kérlek tölts ki minden mezőt!', 'danger');
+                return;
+            }
+
+            fetch(`${API_BASE}/foglolas`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    szoba: { id: parseInt(szoba_id) },
+                    vendeg: { id: parseInt(vendeg_id) },
+                    bejelentkezesideje,
+                    kijelentkezesideje,
+                    statusz: 'aktiv',
+                    osszesen: parseFloat(osszesen)
+                })
+            })
+            .then(r => {
+                if (r.ok) {
+                    showAlert('✅ Foglalás sikeresen hozzáadva!', 'success');
+                    document.getElementById('fogSzoba').value = '';
+                    document.getElementById('fogVendeg').value = '';
+                    document.getElementById('fogBejelentkezesideje').value = '';
+                    document.getElementById('fogKijelentkezesideje').value = '';
+                    document.getElementById('fogOsszesen').value = '';
+                    loadFoglalasok();
+                } else {
+                    showAlert('❌ Hiba a foglalás hozzáadásakor!', 'danger');
+                }
+            });
+        }
+
+        // Oldalletöltéskor az összes betöltése
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSzobak();
+            loadVendegek();
+            loadFoglalasok();
+            
+            // Frissítés 5 másodpercenként
+            setInterval(() => {
+                loadSzobak();
+                loadVendegek();
+                loadFoglalasok();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
