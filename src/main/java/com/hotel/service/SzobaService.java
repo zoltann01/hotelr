@@ -2,7 +2,6 @@ package com.hotel.service;
 
 import com.hotel.entity.Szoba;
 import com.hotel.repository.SzobaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -10,8 +9,11 @@ import java.util.Optional;
 @Service
 public class SzobaService {
 
-    @Autowired
-    private SzobaRepository szobaRepository;
+    private final SzobaRepository szobaRepository;
+
+    public SzobaService(SzobaRepository szobaRepository) {
+        this.szobaRepository = szobaRepository;
+    }
 
     public List<Szoba> getAllSzoba() {
         return szobaRepository.findAll();

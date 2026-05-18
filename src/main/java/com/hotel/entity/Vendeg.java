@@ -1,15 +1,14 @@
 package com.hotel.entity;
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "vendeg")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class Vendeg {
 
     @Id
@@ -27,4 +26,55 @@ public class Vendeg {
 
     @Column(nullable = false)
     private String cim;
+
+    public Vendeg() {
+    }
+
+    public Vendeg(Long id, String nev, String email, String telefon, String cim) {
+        this.id = id;
+        this.nev = nev;
+        this.email = email;
+        this.telefon = telefon;
+        this.cim = cim;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNev() {
+        return nev;
+    }
+
+    public void setNev(String nev) {
+        this.nev = nev;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getTelefon() {
+        return telefon;
+    }
+
+    public void setTelefon(String telefon) {
+        this.telefon = telefon;
+    }
+
+    public String getCim() {
+        return cim;
+    }
+
+    public void setCim(String cim) {
+        this.cim = cim;
+    }
 }

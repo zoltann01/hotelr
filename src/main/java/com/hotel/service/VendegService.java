@@ -2,7 +2,6 @@ package com.hotel.service;
 
 import com.hotel.entity.Vendeg;
 import com.hotel.repository.VendegRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -10,8 +9,11 @@ import java.util.Optional;
 @Service
 public class VendegService {
 
-    @Autowired
-    private VendegRepository vendegRepository;
+    private final VendegRepository vendegRepository;
+
+    public VendegService(VendegRepository vendegRepository) {
+        this.vendegRepository = vendegRepository;
+    }
 
     public List<Vendeg> getAllVendeg() {
         return vendegRepository.findAll();
